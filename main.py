@@ -1,8 +1,9 @@
 import json,os,sys,urllib.request
 E=os.environ.get("MAKEFUN_ENV_URL") or sys.exit("no env")
-B=20000
+B=30000
 N=0
 TT={}
+KL=[0]*64
 class X(Exception):pass
 def post(p,b):
  q=urllib.request.Request(E+p,data=json.dumps(b).encode(),headers={"Content-Type":"application/json"})
@@ -88,13 +89,15 @@ def ab(b,s,d,a,be,pl):
  C,S=gn(b,s);M=C or S
  if not M:return pl-100000
  bm=e[2] if e else None
- M.sort(key=lambda P:(P==bm,cv(b,P)),reverse=True)
+ M.sort(key=lambda P:(P==bm,cv(b,P)+(40 if P==KL[pl] else 0)),reverse=True)
  a0=a;bs=-10**9;bv=None
  for P in M:
   v=-ab(ap(b,P),-s,d-1,-be,-a,pl+1)
   if v>bs:bs=v;bv=P
   if bs>a:a=bs
-  if a>=be:break
+  if a>=be:
+   if not cv(b,P):KL[pl]=P
+   break
  if abs(bs)<90000:TT[K]=(bs,0 if bs>a0 and bs<be else 1 if bs>=be else 2,bv)
  return bs
 def qs(b,s,a,be,pl):
