@@ -1,6 +1,6 @@
 import json,os,sys,urllib.request
 E=os.environ.get("MAKEFUN_ENV_URL") or sys.exit("no env")
-B=8000
+B=20000
 N=0
 TT={}
 class X(Exception):pass
